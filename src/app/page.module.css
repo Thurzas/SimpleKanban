@@ -1,4 +1,4 @@
-:root{
+:root {
   --pink: #ec9191;
   --yellow: #ffd651;
   --green: #92ff84;
@@ -6,26 +6,22 @@
   --orange: #ffa835;
 }
 
-.bg-yellow-200{
+.bg-yellow-200 {
   background-color: var(--yellow);
 }
 
-.bg-green-200
-{
+.bg-green-200 {
   background-color: var(--green);
 }
 
-.bg-pink-200
-{
+.bg-pink-200 {
   background-color: var(--pink);
 }
 
-.bg-blue-200.bg-purple-200
-{
+.bg-blue-200.bg-purple-200 {
   background-color: var(--purple);
 }
 
-.bg-orange-200
-{
+.bg-orange-200 {
   background-color: var(--orange);
 }

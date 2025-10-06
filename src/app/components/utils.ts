@@ -6,7 +6,7 @@ export const randomColor = (): string => {
     "bgPink",
     "bgBlue",
     "bgPurple",
-    "bgOrange"
+    "bgOrange",
   ];
   return colors[Math.floor(Math.random() * colors.length)];
 };

@@ -1,8 +1,19 @@
 import { Draggable } from "react-beautiful-dnd";
 import styles from "../styles/PostIt.module.css";
-import { type Ref, type JSX, type ClassAttributes, type HTMLAttributes, useRef, useEffect } from "react";
+import {
+  type Ref,
+  type JSX,
+  type ClassAttributes,
+  type HTMLAttributes,
+  useRef,
+  useEffect,
+  useState,
+  FormEvent,
+} from "react";
+
 import gsap from "gsap";
 import React from "react";
+import { useBoard } from "../contexts/boardContext";
 
 export interface Post {
   id: string;
@@ -10,7 +21,7 @@ export interface Post {
   description: string;
   author: string;
   color: string;
-  pinColor: string; 
+  pinColor: string;
 }
 
 interface PostItProps {
@@ -19,10 +30,19 @@ interface PostItProps {
   deletePost: (id: string) => void;
 }
 
+interface FormData {
+  title: string;
+  description: string;
+  author: string;
+}
+
 /**
  * wrapper pour les postits (animation gsap)
  */
-const PostItInner: React.FC<{ isDragging: boolean; children: React.ReactNode }> = ({ isDragging, children }) => {
+const PostItInner: React.FC<{
+  isDragging: boolean;
+  children: React.ReactNode;
+}> = ({ isDragging, children }) => {
   const innerRef = useRef<HTMLDivElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
   const liftTween = useRef<gsap.core.Tween | null>(null);
@@ -45,7 +65,7 @@ const PostItInner: React.FC<{ isDragging: boolean; children: React.ReactNode }> 
         zIndex: 2000,
         duration: 0.18,
         ease: "power2.out",
-        overwrite: true
+        overwrite: true,
       });
 
       // 📍 Pin “unpin” animation
@@ -54,8 +74,8 @@ const PostItInner: React.FC<{ isDragging: boolean; children: React.ReactNode }> 
         rotation: -25,
         boxShadow: "0 6px 10px rgba(0,0,0,0.25)",
         transformOrigin: "center bottom",
-        duration: .45,
-        ease: "power2.out"
+        duration: 0.45,
+        ease: "power2.out",
       });
     } else {
       // 🪶 Drop animation
@@ -66,7 +86,7 @@ const PostItInner: React.FC<{ isDragging: boolean; children: React.ReactNode }> 
         zIndex: 0,
         duration: 0.22,
         ease: "power3.out",
-        overwrite: true
+        overwrite: true,
       });
 
       // 📍 Pin “replant” animation (with bounce)
@@ -76,7 +96,7 @@ const PostItInner: React.FC<{ isDragging: boolean; children: React.ReactNode }> 
         boxShadow: "0 2px 4px rgba(0,0,0,0.3)",
         transformOrigin: "center bottom",
         duration: 0.45,
-        ease: "bounce.out"
+        ease: "bounce.out",
       });
     }
 
@@ -101,7 +121,7 @@ const PostItInner: React.FC<{ isDragging: boolean; children: React.ReactNode }> 
             (c: any) =>
               React.isValidElement(c) && c.props.className?.includes(styles.pin)
                 ? React.cloneElement(c, { ref: pinRef })
-                : c
+                : c,
           );
           return React.cloneElement(child as any, { children: clonedChildren });
         }
@@ -111,46 +131,120 @@ const PostItInner: React.FC<{ isDragging: boolean; children: React.ReactNode }> 
   );
 };
 
-const PostIt = ({ post, index, deletePost }:PostItProps) => {
-  return (
-    <Draggable draggableId={post.id} index={index}>
-      {(provided: {
-        innerRef: Ref<HTMLDivElement> | undefined;
-        draggableProps: JSX.IntrinsicAttributes & ClassAttributes<HTMLDivElement> & HTMLAttributes<HTMLDivElement>;
-        dragHandleProps: JSX.IntrinsicAttributes & ClassAttributes<HTMLDivElement> & HTMLAttributes<HTMLDivElement>;
-      }, snapshot: { isDragging: boolean; }) => (
-        // outer container receives draggable props & ref (react-beautiful-dnd will inject transform here)
-        <div
-          ref={provided.innerRef}
-          {...provided.draggableProps}
-          {...provided.dragHandleProps}
-          // don't animate this outer div; GSAP will animate innerCard
-          className={styles.draggableOuter}
-        >
-          {/* Animated inner */}
-          <PostItInner isDragging={!!snapshot.isDragging}>
-            <div className={`${styles.postIt} ${styles[post.color]}`}>
-              <div className={`${styles.pin} ${styles[post.pinColor]}`} />
-              <h3 className={styles.title}>{post.title}</h3>
-              <p className={styles.description}>{post.description}</p>
-              <span className={styles.author}>Auteur : {post.author}</span>
+const PostIt = ({ post, index }: PostItProps) => {
+  const { deletePost, editPost } = useBoard();
+  const [isModifying, setIsModifying] = useState(false);
+  const [form, setForm] = useState<FormData>({
+    title: "",
+    description: "",
+    author: ""
+  });
 
-              <div className={styles.actions}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (confirm("Supprimer ce post-it ?")) deletePost(post.id);
-                  }}
-                  aria-label="Supprimer le post-it"
-                >
-                  🗑️
-                </button>
-              </div>
-            </div>
-          </PostItInner>
+  const handleModifySubmit = (e: FormEvent) => {
+    e.preventDefault();
+    editPost(
+      post.id,
+      form.title?form.title:post.title,
+      form.description?form.description:post.description,
+      form.author?form.author:post.author,
+      post.color,
+    );
+
+    setForm({ title: "", description: "", author: "" });
+    setIsModifying(false);
+  };
+
+  return (
+    <div className={styles.postits}>
+      {isModifying ? (
+        <div className={`${styles.postIt} ${styles[post.color]}`}>
+          <form className={styles.form} onSubmit={handleModifySubmit}>
+            <h3 className={styles.title}>
+              <input
+                className={styles.title}
+                placeholder={post.title}
+                value={form.title}
+                onChange={(e) => setForm(prev => ({ ...prev, title: e.target.value }))}
+              ></input>
+              <input
+                className={styles.description}
+                placeholder={post.description}
+                value={form.description}
+                onChange={(e) => setForm(prev => ({ ...prev, description: e.target.value }))}
+              ></input>
+              <input
+                className={styles.author}
+                placeholder={post.author}
+                value={form.author}
+                onChange={(e) => setForm(prev => ({ ...prev, author: e.target.value }))}
+              ></input>
+            </h3>
+            <button type="submit" className={styles.addBtn}>
+              ✔️
+            </button>
+            <button
+              type="button"
+              className={styles.modifyBtn}
+              onClick={() => setIsModifying(false)}
+            >
+              ❌
+            </button>
+          </form>
         </div>
+      ) : (
+        <Draggable draggableId={post.id} index={index}>
+          {(
+            provided: {
+              innerRef: Ref<HTMLDivElement> | undefined;
+              draggableProps: JSX.IntrinsicAttributes &
+                ClassAttributes<HTMLDivElement> &
+                HTMLAttributes<HTMLDivElement>;
+              dragHandleProps: JSX.IntrinsicAttributes &
+                ClassAttributes<HTMLDivElement> &
+                HTMLAttributes<HTMLDivElement>;
+            },
+            snapshot: { isDragging: boolean },
+          ) => (
+            <div
+              ref={provided.innerRef}
+              {...provided.draggableProps}
+              {...provided.dragHandleProps}
+              className={styles.draggableOuter}
+            >
+              <PostItInner isDragging={!!snapshot.isDragging}>
+                <div className={`${styles.postIt} ${styles[post.color]}`}>
+                  <div className={`${styles.pin} ${styles[post.pinColor]}`} />
+                  <h3 className={styles.title}>{post.title}</h3>
+                  <p className={styles.description}>{post.description}</p>
+                  <span className={styles.author}>Auteur : {post.author}</span>
+
+                  <div className={styles.actions}>
+                    <button
+                      type="button"
+                      className={styles.deleteBtn}
+                      onClick={() => {
+                        if (confirm("Supprimer ce post-it ?"))
+                          deletePost(post.id);
+                      }}
+                      aria-label="Supprimer le post-it"
+                    >
+                      🗑️
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.modifyBtn}
+                      onClick={() => setIsModifying(true)}
+                    >
+                      ✏️
+                    </button>
+                  </div>
+                </div>
+              </PostItInner>
+            </div>
+          )}
+        </Draggable>
       )}
-    </Draggable>
+    </div>
   );
 };
 

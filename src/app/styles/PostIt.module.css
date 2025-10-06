@@ -1,19 +1,31 @@
 .postIt {
   position: relative;
   padding: 0.75rem;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   margin-bottom: 0.75rem;
   cursor: grab;
   color: var(--paragaphs);
 }
 
 /* Couleurs pastel */
-.bgYellow { background-color: var(--yellow) }
-.bgGreen  { background-color: var(--green) }
-.bgPink   { background-color: var(--pink) }
-.bgBlue   { background-color: var(--blue) }
-.bgPurple { background-color: var(--purple) }
-.bgOrange { background-color: var(--orange) }
+.bgYellow {
+  background-color: var(--yellow);
+}
+.bgGreen {
+  background-color: var(--green);
+}
+.bgPink {
+  background-color: var(--pink);
+}
+.bgBlue {
+  background-color: var(--blue);
+}
+.bgPurple {
+  background-color: var(--purple);
+}
+.bgOrange {
+  background-color: var(--orange);
+}
 
 .pin {
   width: 16px;
@@ -24,17 +36,35 @@
   left: 50%;
   transform: translateX(-50%);
   border: 2px solid #333;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-.red { background-color: #e53935; }
-.blue { background-color: #1e88e5; }
-.green { background-color: #43a047; }
-.yellow { background-color: #fdd835; }
-.black { background-color: #212121; }
+.red {
+  background-color: #e53935;
+}
+.blue {
+  background-color: #1e88e5;
+}
+.green {
+  background-color: #43a047;
+}
+.yellow {
+  background-color: #fdd835;
+}
+.black {
+  background-color: #212121;
+}
 
-.scotchLeft { top: 0.25rem; left: -0.55rem; transform: rotate(-45deg); }
-.scotchRight { top: 0.25rem; right: -0.55rem; transform: rotate(45deg); }
+.scotchLeft {
+  top: 0.25rem;
+  left: -0.55rem;
+  transform: rotate(-45deg);
+}
+.scotchRight {
+  top: 0.25rem;
+  right: -0.55rem;
+  transform: rotate(45deg);
+}
 
 .title {
   font-weight: bold;
@@ -52,43 +82,86 @@
   font-style: italic;
 }
 
-/* outer wrapper that receives dnd transform */
 .draggableOuter {
-  /* keep width full so DnD bounding works */
   width: 100%;
-  /* ensure pointer events still work */
   pointer-events: auto;
-  /* preserve 3D for smoother transform combos */
   transform-style: preserve-3d;
 }
 
-/* inner card that GSAP animates */
 .innerCard {
-  transform-origin: center top; /* scale from top to look like lifting */
+  transform-origin: center top;
   will-change: transform, box-shadow;
 }
 
-/* the actual card visuals */
 .postIt {
   position: relative;
   border-radius: 8px;
   padding: 12px;
   margin-bottom: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.12); /* initial */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
   cursor: grab;
   user-select: none;
   background-clip: padding-box;
 }
 
-/* pin, title, description same as before */
-.pin { /* ... */ }
+.pin {
+  /* ... */
+}
 
-/* small improvement: while dragging pointer becomes grabbing */
 .draggableOuter:active .postIt {
   cursor: grabbing;
 }
 
-/* color classes ex: */
-.bgYellow { background: #fff9c4; } /* or use .yellow in previous naming */
-.bgGreen  { background: #dcedc8; }
-/* ... */
+.bgYellow {
+  background: #fff9c4;
+}
+.bgGreen {
+  background: #dcedc8;
+}
+
+.deleteBtn {
+  position: absolute;
+  right: 5px;
+  bottom: 2px;
+  background: none;
+  border: none;
+}
+.addBtn {
+  position: absolute;
+  right: 45px;
+  bottom: 2px;
+  background: none;
+  border: none;
+  color: green;
+  font-weight: bolder;
+}
+.modifyBtn {
+  position: absolute;
+  right: 25px;
+  bottom: 2px;
+  background: none;
+  border: none;
+}
+.form {
+  position: relative;
+  padding: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 0.75rem;
+  cursor: grab;
+  color: var(--paragaphs);
+}
+
+.input,
+.textarea {
+  border: none;
+  background: none;
+  width: 100%;
+  padding: 0.25rem;
+  margin-bottom: 0.25rem;
+  color: black;
+}
+
+.textarea {
+  resize: none;
+  min-height: 30px;
+}
