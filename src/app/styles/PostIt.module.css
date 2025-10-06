@@ -1,0 +1,94 @@
+.postIt {
+  position: relative;
+  padding: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  margin-bottom: 0.75rem;
+  cursor: grab;
+  color: var(--paragaphs);
+}
+
+/* Couleurs pastel */
+.bgYellow { background-color: var(--yellow) }
+.bgGreen  { background-color: var(--green) }
+.bgPink   { background-color: var(--pink) }
+.bgBlue   { background-color: var(--blue) }
+.bgPurple { background-color: var(--purple) }
+.bgOrange { background-color: var(--orange) }
+
+.pin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 2px solid #333;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.red { background-color: #e53935; }
+.blue { background-color: #1e88e5; }
+.green { background-color: #43a047; }
+.yellow { background-color: #fdd835; }
+.black { background-color: #212121; }
+
+.scotchLeft { top: 0.25rem; left: -0.55rem; transform: rotate(-45deg); }
+.scotchRight { top: 0.25rem; right: -0.55rem; transform: rotate(45deg); }
+
+.title {
+  font-weight: bold;
+  font-size: 1.125rem;
+  margin-top: 0.5rem;
+}
+
+.description {
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.author {
+  font-size: 0.75rem;
+  font-style: italic;
+}
+
+/* outer wrapper that receives dnd transform */
+.draggableOuter {
+  /* keep width full so DnD bounding works */
+  width: 100%;
+  /* ensure pointer events still work */
+  pointer-events: auto;
+  /* preserve 3D for smoother transform combos */
+  transform-style: preserve-3d;
+}
+
+/* inner card that GSAP animates */
+.innerCard {
+  transform-origin: center top; /* scale from top to look like lifting */
+  will-change: transform, box-shadow;
+}
+
+/* the actual card visuals */
+.postIt {
+  position: relative;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12); /* initial */
+  cursor: grab;
+  user-select: none;
+  background-clip: padding-box;
+}
+
+/* pin, title, description same as before */
+.pin { /* ... */ }
+
+/* small improvement: while dragging pointer becomes grabbing */
+.draggableOuter:active .postIt {
+  cursor: grabbing;
+}
+
+/* color classes ex: */
+.bgYellow { background: #fff9c4; } /* or use .yellow in previous naming */
+.bgGreen  { background: #dcedc8; }
+/* ... */

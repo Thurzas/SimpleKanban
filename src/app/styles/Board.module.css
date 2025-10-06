@@ -1,0 +1,24 @@
+.board {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding: 1.5rem;
+  align-items: flex-start;
+}
+
+.addTableButton {
+  height: 3rem;
+  width: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #BBF7D0;
+  border-radius: 50%;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.addTableButton:hover {
+  background-color: #86EFAC;
+}

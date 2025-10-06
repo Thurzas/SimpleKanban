@@ -1,0 +1,147 @@
+.table {
+  position: relative;
+  background-image: url('/tableau.jpg');
+  background-size: auto 100%; 
+  padding: 1rem;
+  width: 20rem;
+  min-height: 50rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 1rem;
+  height: fit-content;
+  padding-top:2rem;
+  padding-bottom:2rem;
+  background-color: var(--yellow);
+  color:black;
+  box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+}
+.header h2 > input{
+  border:none;
+  background:none;
+  color:black;
+  left:0;
+  top:0;
+  text-align: center;
+  font-size: large;
+}
+.deleteBtn
+{
+  position:absolute;
+  right:5px;
+  bottom:2px;
+  background: none;
+  border:none;
+}
+.addBtn
+{
+  position:absolute;
+  right:45px;
+  bottom:2px;
+  background: none;
+  border:none;
+  color:green;
+  font-weight: bolder;
+}
+.modifyBtn
+{
+  position:absolute;
+  right:25px;
+  bottom:2px; 
+  background: none;
+  border:none;
+}
+.content
+{
+    min-height: 35rem;
+}
+.headerTitle {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: black;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.headerScotchLeft, .headerScotchRight {
+  position: absolute;
+  width: 2rem;
+  height: 0.75rem;
+  background-color: #E5E7EB;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.headerScotchLeft { top: -0.25rem; left: -0.75rem; transform: rotate(-45deg); }
+.headerScotchRight { top: -0.25rem; right: -0.75rem; transform: rotate(45deg); }
+
+.postsContainer {
+  flex: 1;
+}
+
+.addButton {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background-color: #BBF7D0;
+  border-radius: 0.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.addButton:hover {
+  background-color: #86EFAC;
+}
+
+.form {
+  position: relative;
+  padding: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  margin-bottom: 0.75rem;
+  cursor: grab;
+  color: var(--paragaphs);
+}
+
+.input, .textarea {
+  border:none;
+  background: none;
+  width: 100%;
+  padding: 0.25rem;
+  margin-bottom: 0.25rem;
+  color:black;
+
+}
+
+.textarea{
+  resize: none; 
+  min-height: 30px;
+}
+.bgYellow { background-color: var(--yellow) }
+.bgGreen  { background-color: var(--green) }
+.bgPink   { background-color: var(--pink) }
+.bgBlue   { background-color: var(--blue) }
+.bgPurple { background-color: var(--purple) }
+.bgOrange { background-color: var(--orange) }
+
+.buttonGroup {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.cancelButton {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  background-color: #E5E7EB;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.submitButton {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  background-color: #BBF7D0;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}

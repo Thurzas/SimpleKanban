@@ -1,6 +1,13 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --paragaphs: #111;
+  --yellow:#FEF3C7;
+  --green:#BBF7D0;
+  --pink:#FBCFE8;
+  --blue:#BFDBFE; 
+  --purple:#E9D5FF;
+  --orange:#FFD8A8;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -8,12 +15,6 @@
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
 }
 
 body {
